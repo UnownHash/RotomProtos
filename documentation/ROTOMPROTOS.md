@@ -24,9 +24,11 @@ The document will contain both a changelog and a full guide explanation of the p
 
 - [23-09-2024 - 4677808:](https://github.com/UnownHash/RotomProtos/commit/46778084df2593d4281075c93d30f55594681c38) Add two new RPC response methods to be able to counter Google Play (Google Play Integrity/Google SafetyNet)-related methods.
 
-- [28-08-2026 - XXXXXXX:](https://github.com/UnownHash/RotomProtos/blob/main/rotom.proto) **Will be updated on next PR, as the commit hash is unobtainable now.** Add new `NIANTIC_JWT` login method to align with the new Niantic Kids authentication flow and to support the (most likely to happen) upcoming authentication flow changes.
+- [26-09-2026 - 7235354:](https://github.com/UnownHash/RotomProtos/commit/72353540eff6ccb2741dd3495b9dc6de41b4e5cb) Add new `NIANTIC_JWT` login method to align with the new Niantic Kids authentication flow and to support the (most likely to happen) upcoming authentication flow changes.
 
-- [26-09-2026 - XXXXXXX:](https://github.com/UnownHash/RotomProtos/blob/main/rotom.proto) **Will be updated on next PR, as the commit hash is unobtainable now.** Add the missing `AUTH_STATUS_GOOGLE_PLAY_NOT_READY` and `AUTH_STATUS_LOGIN_ERROR_BAIL` authentication statuses, so that the Google Play-related and bail-out login failures already reportable through `RpcStatus` can also be reported on a login response.
+- [26-09-2026 - 536fdf3:](https://github.com/UnownHash/RotomProtos/commit/536fdf319b945e1ee467cc56c32dc9320e7ef421) Add the missing `AUTH_STATUS_GOOGLE_PLAY_NOT_READY` and `AUTH_STATUS_LOGIN_ERROR_BAIL` authentication statuses, so that the Google Play-related and bail-out login failures already reportable through `RpcStatus` can also be reported on a login response.
+
+- 29-12-2026 - XXXXXXX: Deprecate the `MitmRequest.LoginRequest.source` field (the `LoginSource` enum) in favour of a new `login_source` string field, so login methods can be added or changed without having to update the enum.
 
 ## Full `rotom.proto` Explanation
 
@@ -57,10 +59,11 @@ Protos will be explained in the following format: `### MitmRequest => LoginReque
 ##### Fields:
 
 - `string username = 1`: Account username.
-- `LoginSource source = 2`: The `LoginSource` enum containing the selected login method.
+- `LoginSource source = 2 [deprecated = true]`: The `LoginSource` enum containing the selected login method. **Now deprecated - move to `login_source` instead.**
 - `bytes token_proto = 3`: The pre-encoded proto (encoded by the controller) containing the token in the game-required format.
 - `string worker_id = 4`: The worker ID the controller assigned.
 - `bool enable_compression = 5`: Whether to enable Rotom's compression or not.
+- `string login_source = 6`: The login source string.
 
 #### Message - RpcRequest:
 

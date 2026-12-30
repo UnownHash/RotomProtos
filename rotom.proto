@@ -21,10 +21,11 @@ message MitmRequest {
         }
 
         string username = 1;
-        LoginSource source = 2;
+        LoginSource source = 2 [deprecated = true];
         bytes token_proto = 3;
         string worker_id = 4;
         bool enable_compression = 5;
+        string login_source = 6;
     }
 
     message RpcRequest {
